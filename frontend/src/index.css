@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    background-color: #080810;
+    color: #ffffff;
+    font-family: 'Rajdhani', sans-serif;
+  }
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: #080810; }
+  ::-webkit-scrollbar-thumb { background: #7c3aed; border-radius: 999px; }
+}
+
+@layer utilities {
+  /* Texto con gradiente púrpura → rosa */
+  .gradient-text {
+    background: linear-gradient(135deg, #a855f7, #ec4899);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Fondo con gradiente */
+  .gradient-bg {
+    background: linear-gradient(135deg, #7c3aed, #db2777);
+  }
+
+  /* Efecto vidrio */
+  .glass {
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  /* Sombra neón */
+  .neon-glow {
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.5), 0 0 60px rgba(139, 92, 246, 0.15);
+  }
+
+  /* Card con hover elevado */
+  .card-hover {
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+                box-shadow 0.3s ease;
+  }
+  .card-hover:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 24px 60px rgba(139, 92, 246, 0.35),
+                0 8px 20px rgba(236, 72, 153, 0.2);
+  }
+
+  /* Fondo animado con partículas */
+  .animated-bg::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(124, 58, 237, 0.07) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(219, 39, 119, 0.07) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+}
